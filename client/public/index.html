@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Campus Support Chatbot</title>
+    <!-- Tailwind CSS via CDN (fine for demo; replace with PostCSS build for production) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                50:  "#eef2ff",
+                100: "#e0e7ff",
+                500: "#6366f1",
+                600: "#4f46e5",
+                700: "#4338ca",
+              },
+            },
+            fontFamily: {
+              sans: ["'DM Sans'", "sans-serif"],
+              mono: ["'JetBrains Mono'", "monospace"],
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* Smooth scroll for chat window */
+      .chat-scroll { scroll-behavior: smooth; }
+      /* Typing dot animation */
+      @keyframes bounce-dot {
+        0%, 80%, 100% { transform: translateY(0);   opacity: 0.4; }
+        40%           { transform: translateY(-6px); opacity: 1;   }
+      }
+      .typing-dot { animation: bounce-dot 1.2s infinite; }
+      .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+      .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+      /* Message fade-in */
+      @keyframes msg-in {
+        from { opacity: 0; transform: translateY(8px); }
+        to   { opacity: 1; transform: translateY(0);   }
+      }
+      .msg-animate { animation: msg-in 0.25s ease-out; }
+    </style>
+  </head>
+  <body class="bg-slate-100 font-sans">
+    <div id="root"></div>
+  </body>
+</html>
